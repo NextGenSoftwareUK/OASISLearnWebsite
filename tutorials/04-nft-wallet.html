@@ -255,20 +255,21 @@ console.<span class="fn">log</span>(<span class="str">'Bridged NFT:'</span>, bri
     </div>
 
     <h2 id="export">Exporting NFTs</h2>
-    <p>Export a WEB4 NFT to a standard JSON file (useful for cold-storage backups or marketplace listings):</p>
+    <p>Export a WEB4 NFT as standard JSON (useful for cold-storage backups or marketplace listings): load it, then save
+    the JSON wherever you keep your files. The hosted API never reads or writes a file at a path you name, so the
+    <code>exportWeb4NFTToFileAsync</code>, <code>exportWeb4NFTAsync</code> and <code>importWeb4NFTFromFileAsync</code>
+    file routes always return an error there.</p>
 
     <div class="code-block">
       <div class="code-block-header"><span class="code-lang">javascript</span><button class="copy-btn">Copy</button></div>
-      <pre><span class="cmt">// Export NFT metadata to JSON</span>
-<span class="kw">const</span> { result: exported } = <span class="kw">await</span> oasis.nft.<span class="fn">exportWeb4NFTAsync</span>({
-  oasisNFTId: nft.oasisNFTId
+      <pre><span class="cmt">// Load the NFT and keep its JSON</span>
+<span class="kw">const</span> { result: exported } = <span class="kw">await</span> oasis.nft.<span class="fn">loadWeb4NftByIdAsync</span>({
+  id: nft.oasisNFTId
 });
+<span class="kw">const</span> json = JSON.<span class="fn">stringify</span>(exported, <span class="kw">null</span>, <span class="num">2</span>);
 
-<span class="cmt">// Export directly to a file path (server-side)</span>
-<span class="kw">await</span> oasis.nft.<span class="fn">exportWeb4NFTToFileAsync</span>({
-  oasisNFTId:       nft.oasisNFTId,
-  fullPathToExportTo: <span class="str">'/exports/sword-of-light-001.json'</span>
-});</pre>
+<span class="cmt">// Bring it back later by sending the same JSON</span>
+<span class="kw">await</span> oasis.nft.<span class="fn">importWeb4NFTAsync</span>({ importedByAvatarId: avatarId, ...JSON.<span class="fn">parse</span>(json) });</pre>
     </div>
 
     <h2 id="api-reference">NFT &amp; Wallet API Quick Reference</h2>
@@ -280,7 +281,7 @@ console.<span class="fn">log</span>(<span class="str">'Bridged NFT:'</span>, bri
       <li><span class="method-name">oasis.nft.loadAllGeoNFTsAsync()</span><span class="method-desc">All GeoNFTs on the world map</span></li>
       <li><span class="method-name">oasis.nft.collectGeoNFTAsync({oasisNFTId, avatarId, playerLat, playerLng})</span><span class="method-desc">Collect a GeoNFT (validates proximity)</span></li>
       <li><span class="method-name">oasis.nft.importWeb3NFTAsync({mintAddress, providerType, avatarId})</span><span class="method-desc">Bridge a Web3 NFT into OASIS</span></li>
-      <li><span class="method-name">oasis.nft.exportWeb4NFTAsync({oasisNFTId})</span><span class="method-desc">Export NFT metadata to JSON</span></li>
+      <li><span class="method-name">oasis.nft.loadWeb4NftByIdAsync({id})</span><span class="method-desc">Load an NFT (its JSON is the export)</span></li>
       <li><span class="method-name">oasis.wallet.sendTokenAsync({toAvatarId, amount, token, ...})</span><span class="method-desc">Send tokens cross-chain</span></li>
     </ul>
 
