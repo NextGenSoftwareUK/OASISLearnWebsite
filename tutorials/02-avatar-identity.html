@@ -146,7 +146,7 @@ console.<span class="fn">log</span>(result.session.avatarId);   <span class="cmt
     })
   })).<span class="fn">json</span>();
 
-  <span class="kw">await</span> <span class="fn">fetch</span>(<span class="str">`${base}/verify-email?token=${reg.result.verificationToken}`</span>);
+  <span class="kw">await</span> <span class="fn">fetch</span>(<span class="str">`${base}/verify-email?token=${reg.result.result.verificationToken}`</span>);
 }</pre>
     </div>
 
