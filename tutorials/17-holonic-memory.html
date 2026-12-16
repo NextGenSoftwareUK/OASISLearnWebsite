@@ -113,56 +113,50 @@
     </div>
 
     <h2 id="write-read">Write &amp; Read Memory</h2>
+    <p>Use an isolated development WEB6 origin, a development WEB4 session token, and a memory holon that belongs to your avatar. This example gets an embedding, saves it with the field, and reads the field back through WEB6.</p>
 
     <div class="code-block">
-      <div class="code-block-header"><span class="code-filename">memory-write.js</span><button class="copy-btn">Copy</button></div>
-      <pre><span class="kw">import</span> { ai } <span class="kw">from</span> <span class="str">'./web6.js'</span>;
+      <div class="code-block-header"><span class="code-filename">memory-write-search.mjs</span><button class="copy-btn">Copy</button></div>
+      <pre>import { Web6Client } from '@oasisomniverse/web6-api';
 
-<span class="cmt">// Write a fact to user-level memory</span>
-<span class="kw">await</span> ai.memory.<span class="fn">write</span>({
-  level:   <span class="str">'User'</span>,
-  ownerId: avatarId,
-  key:     <span class="str">'trustPreferences'</span>,
-  value:   { jurisdiction: <span class="str">'England and Wales'</span>, preferredTrustType: <span class="str">'Discretionary'</span> },
-  tags:    [<span class="str">'legal'</span>, <span class="str">'preferences'</span>],
+const { WEB6_DEV_URL, OASIS_WEB4_JWT, OASIS_MEMORY_HOLON_ID: holonId } = process.env;
+if (!WEB6_DEV_URL || !OASIS_WEB4_JWT || !holonId) {
+  throw new Error('Set the isolated WEB6 origin, a dev WEB4 token, and your memory holon ID.');
+}
+const web6 = new Web6Client({ baseUrl: WEB6_DEV_URL });
+web6.setToken(OASIS_WEB4_JWT);
+
+const provider = process.env.WEB6_EMBEDDING_PROVIDER || 'auto';
+const value = 'The team meets on Thursdays in the cobalt conference room.';
+const embedded = await web6.embedding.embed({ provider, model: 'auto', texts: [value] });
+const embedding = embedded.result?.embeddings?.[0];
+if (embedded.isError || !Array.isArray(embedding) || !embedding.length) {
+  throw new Error(embedded.message || 'WEB6 did not return an embedding.');
+}
+
+const saved = await web6.holonicMemory.recordMemory({
+  holonId, fieldName: 'officeLocation', value, retentionPolicy: 'Persistent', embedding,
 });
+if (saved.isError || saved.result !== true) {
+  throw new Error(saved.message || 'WEB6 did not confirm the memory write.');
+}
 
-<span class="cmt">// Write to session memory (current conversation only)</span>
-<span class="kw">await</span> ai.memory.<span class="fn">write</span>({
-  level:     <span class="str">'Session'</span>,
-  sessionId: currentSessionId,
-  key:       <span class="str">'currentDocumentId'</span>,
-  value:     docId,
-});</pre>
-    </div>
+const readback = await web6.holonicMemory.searchMemory({ holonId, q: 'officeLocation' });
+if (readback.isError || !readback.result?.some(hit =&gt; hit.item?.value === value)) {
+  throw new Error(readback.message || 'The stored memory could not be read back.');
+}
 
-    <div class="code-block">
-      <div class="code-block-header"><span class="code-filename">memory-read.js</span><button class="copy-btn">Copy</button></div>
-      <pre><span class="cmt">// Read a specific key</span>
-<span class="kw">const</span> { result: prefs } = <span class="kw">await</span> ai.memory.<span class="fn">read</span>({
-  level:   <span class="str">'User'</span>,
-  ownerId: avatarId,
-  key:     <span class="str">'trustPreferences'</span>,
+const found = await web6.holonicMemory.semanticSearchMemory({
+  holonId, q: 'Where does the group gather each week?', topK: 5, provider,
 });
-
-console.<span class="fn">log</span>(<span class="str">'Jurisdiction:'</span>, prefs.value.jurisdiction);</pre>
+if (found.isError || !Array.isArray(found.result)) {
+  throw new Error(found.message || 'WEB6 did not return semantic search results.');
+}
+for (const hit of found.result) console.log(hit.item.fieldName, hit.score);</pre>
     </div>
 
     <h2 id="semantic-search">Semantic Search Over Memory</h2>
-    <p>Memory supports vector search — find relevant context by meaning, not just key lookup.</p>
-
-    <div class="code-block">
-      <div class="code-block-header"><span class="code-filename">memory-search.js</span><button class="copy-btn">Copy</button></div>
-      <pre><span class="cmt">// Semantic search: "what does this user know about trusts?"</span>
-<span class="kw">const</span> { result: hits } = <span class="kw">await</span> ai.memory.<span class="fn">search</span>({
-  query:   <span class="str">'trust deed jurisdiction preferences'</span>,
-  ownerId: avatarId,
-  levels:  [<span class="str">'User'</span>, <span class="str">'Agent'</span>],   <span class="cmt">// search across these levels</span>
-  topK:    <span class="num">5</span>,
-});
-
-hits.<span class="fn">forEach</span>(h => console.<span class="fn">log</span>(h.key, <span class="str">'('</span> + h.score.<span class="fn">toFixed</span>(<span class="num">2</span>) + <span class="str">')'</span>, h.value));</pre>
-    </div>
+    <p>Use the same embedding provider and model for the stored value and the search query. A self-hosted WEB6 deployment can use <code>vllm</code> when the server has <code>VLLM_BASE_URL</code>, <code>VLLM_EMBEDDING_MODEL</code>, and a published rate for that model. WEB6 meters the embedding and semantic-query calls from the provider’s usage receipts.</p>
 
     <h2 id="auto-inject">Auto-Injecting Memory into AI Calls</h2>
     <p>The most powerful pattern: tell WEB6 to automatically prepend relevant memory as system-prompt context on every AI call — no manual lookup needed.</p>
