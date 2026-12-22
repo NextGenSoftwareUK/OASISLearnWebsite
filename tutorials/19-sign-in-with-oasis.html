@@ -113,6 +113,20 @@ var ctx = await listener.GetContextAsync();   // /cb?code=...&amp;state=...
 // check state == ctx.Request.QueryString["state"], then POST /oauth/token with code_verifier</code></pre>
     <p>For consoles and TVs, which have no browser to return to, the hub can show a short code to type on a phone (the device-code variant). The Unity and device flows need the OASIS server to allow loopback redirect URIs for native clients; until that registration rule is in place, use the web flow above for your launcher site.</p>
 
+        <h2 id="external">Step 6: Let people sign in to OASIS with Google, Apple, GitHub...</h2>
+    <p>Your OASIS sign-in page can offer "Continue with Google", Apple, Microsoft, Facebook, X and GitHub. Ask OASIS which are switched on, send the person to the provider, and finish when they return:</p>
+<pre><code>import { listExternalProviders, startExternalSignIn, isExternalReturn, completeExternalSignIn } from './sign-in-with-oasis/oasis-external-signin.js';
+
+const providers = await listExternalProviders();            // buttons for these
+button.onclick = () =&gt; startExternalSignIn('google', { returnUrl: location.origin + '/login' });
+
+if (isExternalReturn()) {
+  const r = await completeExternalSignIn();                 // a one-time ticket, redeemed over fetch
+  if (r.avatar) startSession(r.avatar);                     // signed_in or signed_up
+  else showMessage(r.message);                              // link_required: the same email already has an avatar
+}</code></pre>
+    <p>OASIS never merges two accounts because the emails look the same: the owner of the existing avatar signs in first and links the provider from their profile (<code>startExternalSignIn('github', { returnUrl, link: true, token })</code>).</p>
+
     <h2 id="next">What next</h2>
     <p>See the <a href="https://docs.oasisomniverse.one/sdks/sign-in-with-oasis">Sign in with OASIS Avatar reference</a> for every button option and the SDK methods.</p>
   </main>
