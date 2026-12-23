@@ -157,7 +157,11 @@ console.log(draft.result.sql);</pre>
 
 // Check one holon, everything below it and its saved versions
 const check = await oasis.oChain.verify({ holonId: &#x27;your-holon-id&#x27; });
-console.log(check.result.status);   // Verified, Broken, Suspect, ...</pre>
+console.log(check.result.status);   // Verified, Broken, Suspect, ...
+
+// If the node anchors to a chain: prove the current version up to a root on that chain
+const anchored = await oasis.oChain.getAnchorProof({ holonId: &#x27;your-holon-id&#x27;, version: 0 });
+console.log(anchored.result.anchor.chains);   // network and transaction id</pre>
     </div>
     <p>See the <a href="https://docs.oasisomniverse.one/reference/data#ochain">OCHAIN reference</a>.</p>
 
