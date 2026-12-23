@@ -149,6 +149,18 @@ console.log(draft.result.sql);</pre>
     </div>
     <p>Both are described in the <a href="https://docs.oasisomniverse.one/reference/cql#sql">CQL reference</a>.</p>
 
+    <h2 id="proofs">Prove the Results</h2>
+    <p>If your node has OCHAIN switched on, add <code>includeProofs: true</code> to a query for whole holons. Each row then says whether it still matches its stamp, with a proof you can check without OASIS.</p>
+    <div class="code-block">
+      <div class="code-block-header"><span class="code-filename">proofs.js</span><button class="copy-btn">Copy</button></div>
+      <pre>const rows = await oasis.data.sql({ query: &#x27;SELECT * FROM MongoDBOASIS LIMIT 5&#x27;, includeProofs: true });
+
+// Check one holon, everything below it and its saved versions
+const check = await oasis.oChain.verify({ holonId: &#x27;your-holon-id&#x27; });
+console.log(check.result.status);   // Verified, Broken, Suspect, ...</pre>
+    </div>
+    <p>See the <a href="https://docs.oasisomniverse.one/reference/data#ochain">OCHAIN reference</a>.</p>
+
     <h2 id="cli">From the STAR CLI</h2>
     <div class="code-block">
       <div class="code-block-header"><span class="code-filename">STAR CLI</span><button class="copy-btn">Copy</button></div>
