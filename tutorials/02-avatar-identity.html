@@ -178,10 +178,10 @@ console.<span class="fn">log</span>(result.session.avatarId);   <span class="cmt
 <span class="cmt">// List all avatars (admin only)</span>
 <span class="kw">const</span> { result: all } = <span class="kw">await</span> oasis.avatar.<span class="fn">getAll</span>();
 
-<span class="cmt">// Get avatar names for a leaderboard (lightweight)</span>
-<span class="kw">const</span> { result: names } = <span class="kw">await</span> oasis.avatar.<span class="fn">getAllAvatarNames</span>({
-  includeUsernames: <span class="kw">true</span>,
-  includeIds: <span class="kw">true</span>
+<span class="cmt">// Find people (any signed-in avatar): 20 per page of id, username, name and shared picture</span>
+<span class="kw">const</span> { result: people } = <span class="kw">await</span> oasis.avatar.<span class="fn">searchDirectory</span>({
+  query: <span class="str">'ada'</span>,
+  page: <span class="num">1</span>
 });</pre>
     </div>
 
