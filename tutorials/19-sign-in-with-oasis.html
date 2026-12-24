@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 19: Sign in with OASIS Avatar — OASIS Learn</title>
+<meta name="description" content="Add a Sign in with OASIS Avatar button to your site, then to a Unity game, with single sign-on across every OASIS site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&family=Titillium+Web:wght@400;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css?v=20261123m">
+</head>
+<body>
+<button class="mobile-menu-btn">☰</button>
+<div class="layout">
+  <aside class="sidebar">
+    <a class="sidebar-logo" href="/"><div class="sidebar-logo-icon">O</div><div class="sidebar-logo-text"><span class="site-name">OASIS LEARN</span><span class="site-sub">Developer Tutorials</span></div></a>
+    <nav class="sidebar-nav">
+      <div class="nav-section-title">Getting Started</div>
+      <a class="nav-item" href="/">Overview</a>
+      <a class="nav-item" href="/tutorials/01-getting-started"><span class="step-num">1</span> Quick Start</a>
+      <div class="nav-section-title">WEB4 Core</div>
+      <a class="nav-item" href="/tutorials/02-avatar-identity"><span class="step-num">2</span> Avatar &amp; Identity</a>
+      <a class="nav-item" href="/tutorials/03-karma-reputation"><span class="step-num">3</span> Karma &amp; Reputation</a>
+      <a class="nav-item" href="/tutorials/04-nft-wallet"><span class="step-num">4</span> NFTs &amp; Wallet</a>
+      <a class="nav-item" href="/tutorials/05-data-holons"><span class="step-num">5</span> Data &amp; Holons</a>
+      <div class="nav-section-title">Building Apps</div>
+      <a class="nav-item" href="/tutorials/06-first-oapp"><span class="step-num">6</span> Your First OAPP</a>
+      <a class="nav-item" href="/tutorials/07-metaverse-game"><span class="step-num">7</span> Metaverse &amp; Games</a>
+      <a class="nav-item" href="/tutorials/08-providers-production"><span class="step-num">8</span> Providers &amp; Production</a>
+      <div class="nav-section-title">WEB4 Deep Dives</div>
+      <a class="nav-item" href="/tutorials/09-hyperdrive"><span class="step-num">9</span> HyperDrive Storage</a>
+      <a class="nav-item" href="/tutorials/10-onet-p2p"><span class="step-num">10</span> ONET &amp; P2P</a>
+      <div class="nav-section-title">WEB5 STAR API</div>
+      <a class="nav-item" href="/tutorials/11-web5-intro"><span class="step-num">11</span> WEB5 Introduction</a>
+      <a class="nav-item" href="/tutorials/12-missions-quests"><span class="step-num">12</span> Missions &amp; Quests</a>
+      <a class="nav-item" href="/tutorials/13-celestial-spaces"><span class="step-num">13</span> Celestial Spaces</a>
+      <a class="nav-item" href="/tutorials/14-geonft-ar"><span class="step-num">14</span> GeoNFTs &amp; AR</a>
+      <div class="nav-section-title">WEB6 AI Layer</div>
+      <a class="nav-item" href="/tutorials/15-web6-ai-intro"><span class="step-num">15</span> WEB6 AI Intro</a>
+      <a class="nav-item" href="/tutorials/16-fahrn-agents"><span class="step-num">16</span> FAHRN Multi-Agent</a>
+      <a class="nav-item" href="/tutorials/17-holonic-memory"><span class="step-num">17</span> Holonic Memory</a>
+      <a class="nav-item" href="/tutorials/18-cosmic-orm-cql"><span class="step-num">18</span> COSMIC ORM &amp; CQL</a>
+      <a class="nav-item active" href="/tutorials/19-sign-in-with-oasis"><span class="step-num">19</span> Sign in with OASIS</a>
+      <div class="nav-section-title">Case Studies</div>
+      <a class="nav-item" href="/case-studies/trust-site">🏛️ SovereignTrust</a>
+      <a class="nav-item" href="/case-studies/nft-founders">🎖️ Founder NFTs</a>
+      <a class="nav-item" href="/case-studies/oportal">🌐 OPORTAL</a>
+      <a class="nav-item" href="/case-studies/our-world">🌍 Our World</a>
+      <a class="nav-item" href="/case-studies/odoom">💀 ODOOM</a>
+      <a class="nav-item" href="/case-studies/oquake">⚡ OQuake</a>
+      <div class="nav-section-title">API Reference</div>
+      <a class="nav-item" href="https://github.com/NextGenSoftwareUK/OASIS/tree/master/Docs/Devs/API%20Documentation/WEB4%20OASIS%20API" target="_blank">WEB4 API Ref ↗</a>
+      <a class="nav-item" href="https://github.com/NextGenSoftwareUK/OASIS/tree/master/Docs/Devs/API%20Documentation/WEB5%20STAR%20API" target="_blank">WEB5 STAR Ref ↗</a>
+      <a class="nav-item" href="https://github.com/NextGenSoftwareUK/OASIS/tree/master/Docs/Devs/API%20Documentation/WEB6" target="_blank">WEB6 AI Ref ↗</a>
+      <a class="nav-item" href="https://github.com/NextGenSoftwareUK/OASIS" target="_blank">GitHub ↗</a>
+      <a class="nav-item" href="https://oportal.oasisomniverse.one/developer" target="_blank">Dev Portal ↗</a>
+    </nav>
+    <div class="sidebar-footer"><a href="https://oasisomniverse.one" target="_blank">oasisomniverse.one</a><a href="https://github.com/NextGenSoftwareUK/OASIS/blob/master/Docs/WEB4_One_World_Of_Data.md" target="_blank">WEB4: One World of Data</a><a href="https://discord.gg/oasis" target="_blank">Discord Community</a></div>
+  </aside>
+
+  <main class="main">
+    <div class="progress-bar-wrap"><div class="progress-bar" style="width:100%"></div></div>
+
+    <div class="page-header">
+      <div class="breadcrumb"><a href="/">OASIS Learn</a><span class="breadcrumb-sep">/</span><span>Module 19</span></div>
+      <div class="page-meta">
+        <span class="badge badge-beginner">Intermediate</span>
+        <span class="badge badge-time">⏱ 30 min</span>
+      </div>
+      <h1 class="page-title">Sign in with OASIS Avatar</h1>
+      <p class="page-desc">Add one button and your site signs people in (or up) with their OASIS avatar, with no repeated logins across OASIS sites. Then do the same from a Unity game.</p>
+    </div>
+
+    <div class="build-summary"><h4>What you'll build</h4><ul>
+      <li>A "Sign in with OASIS Avatar" button on your site (any framework)</li>
+      <li>The callback page that finishes sign-in safely (state, PKCE, RS256 id_token)</li>
+      <li>The same sign-in from a Unity game, through the system browser</li></ul></div>
+
+    <h2 id="step1">Step 1: Get a client id</h2>
+    <p>Ask OASIS to register your site as an OAuth client: a <code>client_id</code>, the exact redirect URL (for example <code>https://your.site/callback</code>) and the scopes you need (<code>openid profile email</code>; add <code>oasis_api</code> only if your server must call the OASIS API as the avatar). A browser site is a <em>public</em> client: there is no secret to protect.</p>
+
+    <h2 id="step2">Step 2: Add the button</h2>
+    <p>Copy the <code>sign-in-with-oasis</code> folder from your framework's Avatar SSO SDK pack (React, Vue, Svelte, Angular, Next.js or plain JS) into your project. In plain HTML:</p>
+    <pre><code>&lt;oasis-signin-button client-id="YOUR_CLIENT_ID" redirect-uri="https://your.site/callback"
+  variant="dark" size="large">&lt;/oasis-signin-button>
+&lt;script type="module">
+  import { defineSigninButton } from './sign-in-with-oasis/oasis-avatar-sso.js';
+  defineSigninButton();
+&lt;/script></code></pre>
+    <p>Press it: the button shows "Opening OASIS sign-in…" and takes you to the OASIS sign-in hub. The hub asks the avatar to sign in (or sign up) once, shows your site's name and what it asks for, and waits for <strong>Allow</strong>. Variants are <code>light</code>, <code>dark</code> and <code>outline</code>; sizes <code>small</code> to <code>large</code> or <code>icon</code>; <code>text="signup"</code> or <code>"continue"</code> change the wording.</p>
+
+    <h2 id="step3">Step 3: Finish on your callback page</h2>
+    <pre><code>import { OasisAvatarSSO } from './sign-in-with-oasis/oasis-avatar-sso.js';
+const sso = new OasisAvatarSSO({ clientId: 'YOUR_CLIENT_ID', redirectUri: 'https://your.site/callback' });
+if (sso.isCallback()) {
+  const session = await sso.handleCallback();   // checks state, exchanges the code with PKCE, verifies the RS256 id_token
+  console.log(session.avatar);                   // { sub, name, email, ... }
+}</code></pre>
+    <div class="callout callout-tip"><div class="callout-icon">💡</div><div class="callout-body"><div class="callout-title">Single sign-on</div>The hub remembers the avatar on its own origin, so on the next OASIS site the avatar only presses Allow: no password again.</div></div>
+
+    <h2 id="step4">Step 4: Trust the avatar on your server</h2>
+    <p>Never accept an avatar id sent by your own browser code. Send the access token to your server and have it call <code>GET /oauth/userinfo</code> with <code>Authorization: Bearer ...</code>; the answer is the avatar the token was issued to.</p>
+
+    <h2 id="unity">Step 5: The same sign-in in a Unity game</h2>
+    <p>A game cannot embed the web component, and it must never ask for the password itself. Use the system browser and the same hub (the "authorization code + PKCE for native apps" pattern):</p>
+    <ol><li>Generate a PKCE verifier and state; open the system browser at the hub URL with <code>redirect_uri=http://127.0.0.1:PORT/cb</code>.</li><li>Listen on that loopback port; the hub redirects back with <code>code</code> and <code>state</code>.</li><li>Check the state, then POST the code and verifier to <code>/oauth/token</code>, and read <code>/oauth/userinfo</code>.</li></ol>
+    <pre><code>var verifier = Pkce.NewVerifier(); var state = Pkce.NewVerifier(16);
+var port = 49152; var redirect = $"http://127.0.0.1:{port}/cb";
+Application.OpenURL($"https://oasisomniverse.one/sso/?response_type=code&amp;client_id=ourworld&amp;redirect_uri={Uri.EscapeDataString(redirect)}"
+  + $"&amp;scope=openid%20profile&amp;state={state}&amp;code_challenge={Pkce.Challenge(verifier)}&amp;code_challenge_method=S256");
+var listener = new HttpListener(); listener.Prefixes.Add($"http://127.0.0.1:{port}/"); listener.Start();
+var ctx = await listener.GetContextAsync();   // /cb?code=...&amp;state=...
+// check state == ctx.Request.QueryString["state"], then POST /oauth/token with code_verifier</code></pre>
+    <p>For consoles and TVs, which have no browser to return to, the hub can show a short code to type on a phone (the device-code variant). The Unity and device flows need the OASIS server to allow loopback redirect URIs for native clients; until that registration rule is in place, use the web flow above for your launcher site.</p>
+
+        <h2 id="external">Step 6: Let people sign in to OASIS with Google, Apple, GitHub...</h2>
+    <p>Your OASIS sign-in page can offer "Continue with Google", Apple, Microsoft, Facebook, X and GitHub. Ask OASIS which are switched on, send the person to the provider, and finish when they return:</p>
+<pre><code>import { listExternalProviders, startExternalSignIn, isExternalReturn, completeExternalSignIn } from './sign-in-with-oasis/oasis-external-signin.js';
+
+const providers = await listExternalProviders();            // buttons for these
+button.onclick = () =&gt; startExternalSignIn('google', { returnUrl: location.origin + '/login' });
+
+if (isExternalReturn()) {
+  const r = await completeExternalSignIn();                 // a one-time ticket, redeemed over fetch
+  if (r.avatar) startSession(r.avatar);                     // signed_in or signed_up
+  else showMessage(r.message);                              // link_required: the same email already has an avatar
+}</code></pre>
+    <p>OASIS never merges two accounts because the emails look the same: the owner of the existing avatar signs in first and links the provider from their profile (<code>startExternalSignIn('github', { returnUrl, link: true, token })</code>).</p>
+
+    <h2 id="next">What next</h2>
+    <p>See the <a href="https://docs.oasisomniverse.one/sdks/sign-in-with-oasis">Sign in with OASIS Avatar reference</a> for every button option and the SDK methods.</p>
+  </main>
+
+  <aside class="rail">
+    <div class="rail-title">On This Page</div>
+    <nav class="rail-nav">
+      <a href="#step1">Get a client id</a>
+      <a href="#step2">Add the button</a>
+      <a href="#step3">Callback page</a>
+      <a href="#step4">Trust on your server</a>
+      <a href="#unity">Unity game</a>
+    </nav>
+  </aside>
+</div>
+<script src="../assets/js/site.js?v=20261116c"></script>
+</body>
+</html>
