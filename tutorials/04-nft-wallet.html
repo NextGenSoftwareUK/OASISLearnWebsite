@@ -244,9 +244,9 @@ console.<span class="fn">log</span>(<span class="str">'Bridged NFT:'</span>, bri
 <span class="kw">const</span> result = <span class="kw">await</span> oasis.wallet.<span class="fn">sendTokenAsync</span>({
   toAvatarId:    recipientAvatarId,     <span class="cmt">// or toWalletAddress for raw chain transfer</span>
   amount:        <span class="num">10.5</span>,
-  token:         <span class="str">'OLAND'</span>,               <span class="cmt">// token symbol (OLAND, SOL, ETH, SEEDS…)</span>
-  providerType:  <span class="str">'Solana'</span>,
-  memo:          <span class="str">'Quest reward payment'</span>
+  fromProvider:  { value: <span class="str">'SolanaOASIS'</span> },  <span class="cmt">// both chains are required</span>
+  toProvider:    { value: <span class="str">'SolanaOASIS'</span> },  <span class="cmt">// a different chain needs a Wizard account</span>
+  memoText:      <span class="str">'Quest reward payment'</span>
 });
 
 <span class="kw">if</span> (!result.isError) {
